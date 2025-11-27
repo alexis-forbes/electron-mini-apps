@@ -1,0 +1,16 @@
+{
+  "name": "todos-app",
+  "version": "1.0.0",
+  "description": "A simple todos app built with Electron",
+  "license": "MIT",
+  "author": "Alexis Forbes",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^39.2.3"
+  }
+}

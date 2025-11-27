@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO's</title>
+</head>
+<body>
+  <h1>My Todo's</h1>
+  <ul></ul>
+</body>
+
+<script>
+  window.electron.receivedValue((todo) => {
+    const li = document.createElement('li')
+    const text = document.createTextNode(todo)
+    li.appendChild(text)
+    document.querySelector('ul').appendChild(li)
+  });
+  window.electron.clearTodos(() => {
+    document.querySelector('ul').innerHTML = ''
+  })
+</script>
+</html>

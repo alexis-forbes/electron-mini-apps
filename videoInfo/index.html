@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Info</title>
+</head>
+<body>
+  <h1>File Selector</h1>
+  <form id="videoForm">
+    <div>
+      <label for="fileInput">Select a video file:</label>
+      <input type="file" id="fileInput" accept="video/*" />
+    </div>
+    <button type="submit">Get Info</button>
+  </form>
+
+  <h1 id="result">Video duration: </h1>
+
+  <script>
+    document.querySelector('form').addEventListener('submit', (event) => {
+      // to avoid the default form submission behavior which submitting itself
+      event.preventDefault();
+      //the browser will pause execution here to inspect the form itself
+      // debugger; 
+      const file = event.target.fileInput.files[0];
+      if (!file) return;
+
+      // here is the video file please do something with it
+      // let's follow verb : syntax pattern
+      // event name and data to send
+
+      /*
+      1. Create a temp URL pointing to the file in memory: blob ID → actual data (your file).
+      2. Create a hidden video element
+      3. Set the video's preload property to 'metadata' to load only the metadata
+      4. Set the video's source to the created URL
+      5. Add an event listener for the 'loadedmetadata' event
+      6. When metadata is loaded, revoke the object URL and log the duration
+      */
+      const url = URL.createObjectURL(file);
+      const video = document.createElement('video'); 
+      video.preload = 'metadata';
+      video.src = url;
+      video.addEventListener('loadedmetadata', () => {
+        // clean up the temp URL because of Memory / resource leak prevention so blobs don't live longer than needed
+        // "I don't need you anymore, browser, you can delete this blob"
+      URL.revokeObjectURL(url);
+      /*
+        action: "here is the video file please do something with it"
+        let's follow verb:syntax pattern - event name and data to send
+        I don't want the hustle to install ffmpeg in Windows
+      */
+      // ipcRenderer.send('video:submit', video.duration.toFixed(2));
+      window.electron.submitVideo(video.duration.toFixed(2));
+    })
+      window.electron.receiveVideoDuration((duration) => {
+      // now we get the duration from the main process and display it
+      // get the h1 and set the text content to the duration
+      document.querySelector('#result').innerHTML = `Video duration: ${duration}`;
+    })
+    })
+  </script>
+</body>
+</html>

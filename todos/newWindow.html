@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO's</title>
+</head>
+<body>
+  <form>
+    <div>
+      <label>Enter your TODO!</label>
+      <input autofocus />
+    </div>
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    document.querySelector('form').addEventListener('submit', (event) => {
+      // when a form gets submitted, the form will try to submit itself
+      event.preventDefault()
+      /* 
+        debugger to add a new event listener on the form in the console to figure out how to pull info
+        This won't work if we have our custom menu bar as it wipes out devTools
+        you have to re-add devtools (line 84 main.js)
+      */
+      const enteredValue = document.querySelector('input').value;
+      window.electron.sendEnteredValue(enteredValue)
+    })
+  </script>
+</body>
+</html>

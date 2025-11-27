@@ -1,0 +1,33 @@
+{
+  "name": "timer",
+  "version": "1.0.0",
+  "description": "Electron timer app",
+  "main": "main.js",
+  "scripts": {
+    "start": "webpack-dev-server",
+    "electron": "electron .",
+    "dev": "concurrently \"npm run electron\" \"npm run start\""
+  },
+  "author": "Alexis Forbes",
+  "devDependencies": {
+    "electron": "^13.0.0",
+    "concurrently": "^8.2.1"
+  },
+  "dependencies": {
+    "babel-core": "^6.24.0",
+    "babel-loader": "^7.1.5",
+    "babel-preset-es2015": "^6.24.0",
+    "babel-preset-react": "^6.23.0",
+    "babel-preset-stage-1": "^6.22.0",
+    "electron-localshortcut": "^1.1.1",
+    "moment": "^2.18.1",
+    "moment-duration-format": "^1.3.0",
+    "react": "^15.4.2",
+    "react-dom": "^15.4.2",
+    "react-router": "^4.0.0",
+    "react-router-dom": "^4.0.0",
+    "webpack": "^4.46.0",
+    "webpack-dev-server": "^3.11.3",
+    "webpack-cli": "^3.3.12"
+  }
+}
