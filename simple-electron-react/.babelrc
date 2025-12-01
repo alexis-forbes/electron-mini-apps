@@ -1,0 +1,7 @@
+{
+  "presets": [
+		// with runtime auto JSX compiles using the new JSX transform and no need of import React
+    ["@babel/preset-react", { "runtime": "automatic" }],
+    "@babel/preset-env"
+  ]
+}
