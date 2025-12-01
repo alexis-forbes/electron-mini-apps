@@ -1,6 +1,11 @@
 const path = require('path')
 const url = require('url')
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, ipcMain } = require('electron')
+const connectDB = require('./db-config/db')
+const Log = require('./models/Log')
+
+// Connect to DB
+connectDB()
 
 let mainWindow
 
@@ -60,11 +65,17 @@ app.on('window-all-closed', () => {
 	}
 })
 
-app.on('activate', () => {
-	if (mainWindow === null) {
-		createMainWindow()
+const getAndSendLogs = async () => {
+	try {
+		const logs = await Log.find().sort({ created: -1})
+		console.log(logs)
+		event.reply('logs:get', logs)
+	} catch(err) {
+		console.log(err)
 	}
-})
+}
+
+ipcMain.on('logs:load', getAndSendLogs)
 
 // Stop error
 app.allowRendererProcessReuse = true

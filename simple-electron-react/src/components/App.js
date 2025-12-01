@@ -32,6 +32,21 @@ const App = () => {
 	])
 	const [alert, setAlert] = useState({ show: false, message: '', variant: 'success'})
 
+	useEffect(() => {
+		// as soon as this component mounts let main process know we are ready to get those logs
+		ipcRenderer.send('logs:load')
+
+		const onLogsGet = (_event, dbLogs) => {
+			setLogs(dbLogs)
+		}
+
+		ipcRenderer.on('logs:get', onLogsGet)
+
+		return () => {
+			ipcRenderer.removeListener('logs:get', onLogsGet)
+		}
+	}, [])
+
 	// bubble up submit value from child to parent
 	const addItem = (item) => {
 		if (item.text === '' || item.user === '' || item.priority === '') {
