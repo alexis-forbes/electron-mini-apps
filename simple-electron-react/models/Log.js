@@ -9,8 +9,8 @@ const LogSchema = new mongoose.Schema({
   },
   priority: {
     type: String,
-    default: 'low',
-    enum: ['low', 'moderate', 'high'],
+    default: 'Low',
+    enum: ['Low', 'Moderate', 'High'],
     required: [true, 'Priority is required']
   },
   user: {

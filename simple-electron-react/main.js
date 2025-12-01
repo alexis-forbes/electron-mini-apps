@@ -27,6 +27,7 @@ function createMainWindow() {
 		icon: './assets/icons/icon.png',
 		webPreferences: {
 			nodeIntegration: true,
+			contextIsolation: false,
 		},
 	})
 
@@ -65,17 +66,35 @@ app.on('window-all-closed', () => {
 	}
 })
 
-const getAndSendLogs = async () => {
+const sendLogsToRenderer = async () => {
 	try {
-		const logs = await Log.find().sort({ created: -1})
-		console.log(logs)
-		event.reply('logs:get', logs)
+		const logs = await Log.find().sort({ created: 1})
+		mainWindow.webContents.send('logs:get', JSON.stringify(logs))
 	} catch(err) {
 		console.log(err)
 	}
 }
 
-ipcMain.on('logs:load', getAndSendLogs)
+ipcMain.on('logs:load', sendLogsToRenderer)
 
-// Stop error
-app.allowRendererProcessReuse = true
+ipcMain.on('logs:add', async (_event, item) => {
+	try {
+		await Log.create(item)
+		// call sendLogsToRenderer
+		// it will update the renderer by getting the new item and sending it to the renderer
+		sendLogsToRenderer()
+	} catch(err) {
+		console.log(err)
+	}
+})
+
+ipcMain.on('logs:delete', async (_event, id) => {
+	try {
+		await Log.findOneAndDelete({ _id: id })
+		// call sendLogsToRenderer
+		// it will update the renderer by getting the new item and sending it to the renderer
+		sendLogsToRenderer()
+	} catch(err) {
+		console.log(err)
+	}
+})

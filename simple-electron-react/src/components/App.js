@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { ipcRenderer } from 'electron'
 import Container from 'react-bootstrap/Container'
 import Table from 'react-bootstrap/Table'
 import LogItem from './LogItem'
@@ -7,29 +8,7 @@ import AddLogItem from './AddLogItem'
 
 const App = () => {
 	// MongoDB creates an object Id and puts it in a key _id object 
-	const [logs, setLogs] = useState([
-		{
-			_id: 1,
-			text: 'This is log 1', 
-			priority: 'Low',
-			user: 'Brad',
-			created: new Date().toString()
-		},
-		{
-			_id: 2,
-			text: 'This is log 2', 
-			priority: 'Moderate',
-			user: 'Kate',
-			created: new Date().toString()
-		},
-		{
-			_id: 3,
-			text: 'This is log 3', 
-			priority: 'High',
-			user: 'John',
-			created: new Date().toString()
-		},
-	])
+	const [logs, setLogs] = useState([])
 	const [alert, setAlert] = useState({ show: false, message: '', variant: 'success'})
 
 	useEffect(() => {
@@ -37,7 +16,7 @@ const App = () => {
 		ipcRenderer.send('logs:load')
 
 		const onLogsGet = (_event, dbLogs) => {
-			setLogs(dbLogs)
+			setLogs(JSON.parse(dbLogs))
 		}
 
 		ipcRenderer.on('logs:get', onLogsGet)
@@ -54,20 +33,27 @@ const App = () => {
 			// salir temprano de la función, el cancelar el submit ya lo have e.preventDefault()
 			return
 		}
-		// these will later on come from the DB
+
+		// send to main process
+		ipcRenderer.send('logs:add', item)
+		
+		/*
 		item._id = Math.floor(Math.random() * 90000) + 10000
 		item.created = new Date().toString()
+		Adds logs to DOM but we want to send them to DB
 		setLogs([
 			...logs,
 			item
 		])
+		*/
 		showAlert('Log Added')
 	}
 
 	const deleteItem = (_id) => {
 		console.log(_id)
 		// more secure using previous list before updating it
-		setLogs((prevLogs) => prevLogs.filter((log) => log._id !== _id))
+		// setLogs((prevLogs) => prevLogs.filter((log) => log._id !== _id))
+		ipcRenderer.send('logs:delete', _id)
 		showAlert('Log Removed')
 	}
 
